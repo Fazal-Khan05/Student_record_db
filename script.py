@@ -1,0 +1,59 @@
+def calculate_avg(marks):
+    total = sum(marks)
+    average = total / len(marks)
+    return total, average
+
+def assign_grades(average):
+    if average >= 90 :
+        return 'A'  
+    elif average >= 80:
+        return 'B'
+    elif average >= 70:
+        return 'C'
+    elif average >= 60:
+        return 'D'
+    else:
+        return 'F'
+
+num_students = int(input("Enter the number of students :"))\
+ 
+all_students = []
+
+for i in range(num_students):
+    student_name = input(f"Enter the name of student {i + 1} :")
+    roll_no = input(f"Enter roll number for {student_name} :")
+    
+    num_subjects = int(input(f"Enter the number of subjects for {student_name} :"))
+    
+    subjects = []
+    marks = []
+    for j in range (num_subjects):
+        sub_name = input(f"Enter the name of subjects {j+1} for {student_name} :")
+        subjects.append(sub_name)
+        mark = float(input(f"Enter marks for subject {sub_name} :"))
+        marks.append(mark)
+        
+    total , average = calculate_avg (marks)
+    grade = assign_grades(average)
+        
+print("-------------------- Student Information --------------------")
+print(f"Total marks for {student_name} : {total}")
+print(f"Average marks for {student_name} : {average:.2f}")
+print(f"Grade for {student_name} : {grade}")
+
+student_data = {
+    "name" : student_name,
+    "roll no" : roll_no,
+    "total" : total,
+    "average" : average,
+    "grade" : grade,
+    "subjects" : dict(zip(subjects, marks))
+}
+
+all_students.append(student_data)
+
+print("\nAll students and their marks :")
+for student in all_students:
+    print(f"\nStudent : {student['name']} | Roll No : {student['roll no']} | Total : {student['total']} | Average : {student['average']:.2f} | Grade : {student['grade']}")
+    for sub, mark in student["subjects"].items():
+        print(f"  {sub} : {mark}")
